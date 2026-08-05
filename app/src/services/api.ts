@@ -1,8 +1,9 @@
 import axios from 'axios';
 import { storage } from '../store/asyncStorage';
 
-// For Android Emulator default localhost is 10.0.2.2 or current machine IP; fallback to localhost
-export const API_BASE_URL = 'http://localhost:5000/api';
+// Production Render Backend URL
+export const API_BASE_URL =
+  process.env.EXPO_PUBLIC_API_URL || 'https://lulu-app-y0vq.onrender.com/api';
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
